@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e293b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vault">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Vault</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0f172a; color: #e2e8f0;
+    font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { display: flex; flex-direction: column; height: 100dvh; }
+  #bar { display: flex; align-items: center; gap: 8px; background: #1e293b;
+    padding: calc(6px + env(safe-area-inset-top, 0px)) calc(10px + env(safe-area-inset-right, 0px)) 6px calc(10px + env(safe-area-inset-left, 0px)); }
+  #status { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  button { font: inherit; color: #0f172a; background: #f59e0b; border: 0; border-radius: 6px; padding: 6px 10px; }
+  button.quiet { background: #334155; color: #e2e8f0; }
+  #view { flex: 1; width: 100%; border: 0; background: #fff; }
+  #setup { padding: 20px; max-width: 520px; }
+  #setup input { width: 100%; box-sizing: border-box; font: inherit; padding: 10px; margin: 8px 0;
+    border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #e2e8f0; }
+  #setup p { color: #94a3b8; }
+  #setup-msg { color: #fbbf24; min-height: 1.4em; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <span id="status">Starting…</span>
+  <button id="refresh-btn" type="button">Refresh</button>
+  <button id="key-btn" type="button" class="quiet">Key</button>
+</div>
+<div id="setup" hidden>
+  <h2>Access key</h2>
+  <p>Paste the GitHub access key for the private data repository. It is stored only on this device.</p>
+  <input id="key-input" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+  <div id="setup-msg"></div>
+  <button id="key-save" type="button">Save and load</button>
+  <button id="key-cancel" type="button" class="quiet">Cancel</button>
+  <button id="key-forget" type="button" class="quiet">Forget key and saved copy</button>
+</div>
+<iframe id="view" title="Vault Dashboard" hidden></iframe>
+<script src="app.js"></script>
+</body>
+</html>
