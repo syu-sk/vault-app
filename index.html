@@ -46,7 +46,8 @@
   <button id="key-cancel" type="button" class="quiet">Cancel</button>
   <button id="key-forget" type="button" class="quiet">Forget key and saved copy</button>
 </div>
-<iframe id="view" title="Vault Dashboard" hidden></iframe>
+<!-- sandbox without allow-same-origin: the dashboard cannot read this app's storage (the device key). Audit 12 Dec 2026. -->
+<iframe id="view" title="Vault Dashboard" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" hidden></iframe>
 <script src="app.js"></script>
 </body>
 </html>
